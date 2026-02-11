@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.so
+cpp_core/build/
+*.egg-info/
+.cache/

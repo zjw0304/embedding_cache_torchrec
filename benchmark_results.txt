@@ -1,0 +1,99 @@
+======================================================================
+EMBEDDING CACHE BENCHMARK RESULTS
+======================================================================
+GPU: NVIDIA H100 NVL
+Batch size: 100,000
+Benchmark iterations: 50
+Warmup iterations: 10
+Embedding dim: 128
+Number of tables: 4
+
+----------------------------------------------------------------------
+FP32 Single-Table Lookup
+----------------------------------------------------------------------
+  Embedding size : 2.80 GB
+  Rows/table     : 1,465,544
+
+Latency:
+  Iterations : 50
+  Batch size : 100000
+  Mean       : 7.894 ms
+  Std        : 1.552 ms
+  Min        : 5.138 ms
+  Max        : 12.751 ms
+  P50        : 7.825 ms
+  P95        : 10.652 ms
+  P99        : 12.514 ms
+  Throughput : 12,668,061 QPS (queries/sec)
+
+GPU Cache Stats:
+  Calls              : 50
+  Requested indices  : 148,870
+  Unique indices     : 148,870
+  Unique misses      : 26,414
+  Conflict misses    : 0 (unique: 0)
+  Cache hit rate     : 82.26%
+
+----------------------------------------------------------------------
+FP16 Single-Table Lookup
+----------------------------------------------------------------------
+  Embedding size : 2.80 GB
+  Rows/table     : 2,931,088
+
+Latency:
+  Iterations : 50
+  Batch size : 100000
+  Mean       : 8.450 ms
+  Std        : 2.312 ms
+  Min        : 5.098 ms
+  Max        : 14.139 ms
+  P50        : 7.843 ms
+  P95        : 13.922 ms
+  P99        : 14.092 ms
+  Throughput : 11,834,106 QPS (queries/sec)
+
+GPU Cache Stats:
+  Calls              : 50
+  Requested indices  : 149,786
+  Unique indices     : 149,786
+  Unique misses      : 27,118
+  Conflict misses    : 0 (unique: 0)
+  Cache hit rate     : 81.90%
+
+----------------------------------------------------------------------
+FP32 Multi-Table Lookup
+----------------------------------------------------------------------
+  Embedding size : 2.80 GB
+  Rows/table     : 1,465,544.0
+
+Latency:
+  Iterations : 50
+  Batch size : 100000
+  Mean       : 1.757 ms
+  Std        : 0.055 ms
+  Min        : 1.707 ms
+  Max        : 2.004 ms
+  P50        : 1.745 ms
+  P95        : 1.869 ms
+  P99        : 1.967 ms
+  Throughput : 56,923,369 QPS (queries/sec)
+
+GPU Cache Stats:
+  Calls              : 64
+  Requested indices  : 325,899
+  Unique indices     : 325,899
+  Unique misses      : 79,163
+  Conflict misses    : 0 (unique: 0)
+  Cache hit rate     : 75.71%
+
+======================================================================
+FP32 vs FP16 COMPARISON (single-table)
+======================================================================
+Metric                               FP32            FP16    Speedup
+-----------------------------------------------------------------
+Mean latency (ms)                   7.894           8.450      0.93x
+P50 latency (ms)                    7.825           7.843      1.00x
+P99 latency (ms)                   12.514          14.092      0.89x
+Throughput (QPS)               12,668,061      11,834,106      0.93x
+Embedding size (GB)                  2.80            2.80
+
