@@ -126,6 +126,18 @@ def run_single_benchmark(
     )
     logger.info("Filling random weights...")
     tbe.fill_random_weights()
+
+    # Fix: fill_random_weights() sets INT8 scale=0, bias=0, producing all-zero
+    # outputs. Manually set non-zero scale/bias so outputs are meaningful.
+    for split in tbe.split_embedding_weights():
+        weight_tensor = split[0]
+        # INT8 row layout: [dim bytes of quantized data | 4 bytes scale | 4 bytes bias]
+        # Set scale=1.0 and bias=0.0 so output = 1.0 * quantized_value + 0.0
+        row_width = weight_tensor.shape[1]
+        scale_bias_view = weight_tensor[:, row_width - 8:].view(torch.float32).reshape(-1, 2)
+        scale_bias_view[:, 0] = 1.0  # scale
+        scale_bias_view[:, 1] = 0.0  # bias
+
     t_create_end = time.perf_counter()
 
     gpu_mem_allocated_mb = torch.cuda.memory_allocated() / 1e6

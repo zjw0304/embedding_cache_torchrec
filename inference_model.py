@@ -311,12 +311,12 @@ class EmbeddingInferenceModel(nn.Module):
             if stats is not None:
                 stats_cpu = stats.cpu()
                 return {
-                    "num_calls": stats_cpu[1].item(),
-                    "num_requested_indices": stats_cpu[2].item(),
-                    "num_unique_indices": stats_cpu[3].item(),
-                    "num_unique_misses": stats_cpu[4].item(),
-                    "num_conflict_unique_misses": stats_cpu[5].item(),
-                    "num_conflict_misses": stats_cpu[6].item(),
+                    "num_calls": stats_cpu[0].item(),
+                    "num_requested_indices": stats_cpu[1].item(),
+                    "num_unique_indices": stats_cpu[2].item(),
+                    "num_unique_misses": stats_cpu[3].item(),
+                    "num_conflict_unique_misses": stats_cpu[4].item(),
+                    "num_conflict_misses": stats_cpu[5].item(),
                 }
         except Exception:
             pass
